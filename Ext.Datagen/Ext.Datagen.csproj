@@ -4,18 +4,19 @@
         <OutputPath>..\..\bin\Ext.Datagen\</OutputPath>
         <OutputType>Exe</OutputType>
         <Nullable>enable</Nullable>
+        <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
     </PropertyGroup>
     <Import Project="../../MSBuild/Content.props"/>
-    <ItemGroup>
-    </ItemGroup>
 
     <Import Project="..\..\RobustToolbox\Imports\Client.props"/>
     <Import Project="..\..\RobustToolbox\Imports\Server.props"/>
     <Import Project="..\..\RobustToolbox\Imports\Shared.props"/>
+    <Import Project="..\..\RobustToolbox\Imports\Testing.props" />
     <ItemGroup>
         <ProjectReference Include="..\..\Content.Client\Content.Client.csproj"/>
         <ProjectReference Include="..\..\Content.Server\Content.Server.csproj"/>
         <ProjectReference Include="..\..\Content.Shared\Content.Shared.csproj"/>
+        <ProjectReference Include="..\..\Content.IntegrationTests\Content.IntegrationTests.csproj"/>
     </ItemGroup>
 
     <Import Project="..\..\RobustToolbox\MSBuild\Robust.Properties.targets" />
