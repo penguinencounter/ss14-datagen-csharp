@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <OutputPath>..\..\bin\Ext.Datagen\</OutputPath>
+        <OutputType>Exe</OutputType>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+    <Import Project="../../MSBuild/Content.props"/>
+    <ItemGroup>
+    </ItemGroup>
+
+    <Import Project="..\..\RobustToolbox\Imports\Client.props"/>
+    <Import Project="..\..\RobustToolbox\Imports\Server.props"/>
+    <Import Project="..\..\RobustToolbox\Imports\Shared.props"/>
+    <ItemGroup>
+        <ProjectReference Include="..\..\Content.Client\Content.Client.csproj"/>
+        <ProjectReference Include="..\..\Content.Server\Content.Server.csproj"/>
+        <ProjectReference Include="..\..\Content.Shared\Content.Shared.csproj"/>
+    </ItemGroup>
+
+    <Import Project="..\..\RobustToolbox\MSBuild\Robust.Properties.targets" />
+</Project>
