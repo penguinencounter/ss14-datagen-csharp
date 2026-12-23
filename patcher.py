@@ -11,8 +11,8 @@ rp = console.print
 SLNX_INJECT_CONTENT = '<Project Path="DatagenV2/Ext.Datagen/Ext.Datagen.csproj" />'
 SLNX_INJECT_PATTERN = (r'(</Solution>)', f'  {SLNX_INJECT_CONTENT}\n\\1')
 
-RT_ASINFO_CONTENT = '[assembly: InternalsVisibleTo("Ext.Datagen")]\n'
-RT_ASINFO_PATTERN = (r'$', f'\n{RT_ASINFO_CONTENT}')
+RT_ASINFO_CONTENT = '[assembly: InternalsVisibleTo("Ext.Datagen")]'
+RT_ASINFO_PATTERN = f'\n{RT_ASINFO_CONTENT}\n'
 
 def main():
     # We're expecting to see something called RobustToolbox if we're in the right directory.
@@ -61,7 +61,7 @@ def main():
         rp("[blue]Robust.UnitTesting.AssemblyInfo already patched")
     else:
         rp("[magenta]Patching Robust.UnitTesting.AssemblyInfo")
-        modified_content = re.sub(*RT_ASINFO_PATTERN, assembly_content)
+        modified_content = assembly_content + RT_ASINFO_PATTERN
         with open(rt_asinfo, 'w', encoding='utf-8') as f:
             f.write(modified_content)
 
