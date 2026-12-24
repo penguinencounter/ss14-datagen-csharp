@@ -29,25 +29,31 @@ jobs:
       fail-fast: false
     env:
       REPO_LOCATION: ${{ github.workspace }}/target
-      MANIFEST: ${{ github.workspace }}/launchpad/test_manifest.json
+      MANIFEST: ${{ github.workspace }}/datagen/test_manifest.json
     steps:
       - uses: actions/checkout@v7
         with:
-          path: launchpad
-      - name: Fill environment
+          path: datagen
+          filter: 'tree:0'
+          fetch-depth: 0
+      - name: Read manifest
         id: get_env
         env:
           generator_name: ${{ matrix.name }}
         run: |
-          dotnet_ver=$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .dotnet' <"$MANIFEST")
+          generator_file=$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .file' <"$MANIFEST")
           echo "generator_name=$generator_name" >> "$GITHUB_ENV"
+          echo "generator_file=$generator_file" >> "$GITHUB_ENV"
+          
+          dotnet_ver=$(jq -r '.dotnet' <"$generator_file")
           echo "dotnet_ver=$dotnet_ver" >> "$GITHUB_OUTPUT"
+
       - name: Setup uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
       - name: Setup target
         run: |
-          pushd launchpad || exit 1
-          uv run run_build.py --configure "$MANIFEST" "$generator_name"
+          pushd datagen || exit 1
+          uv run run_build.py --configure "$generator_file"
           popd
       - name: Setup dotnet
         uses: actions/setup-dotnet@v6

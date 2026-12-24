@@ -13,7 +13,7 @@ from util import inject_env
 @click.command()
 @click.argument("cfg_file", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--configure", type=bool, is_flag=True, default=False)
-def main(cfg_file: Path, cfg_name: str, configure: bool = False):
+def main(cfg_file: Path, configure: bool = False):
     repo_root = Path(__file__).parent
     target_dir = Path(os.environ["REPO_LOCATION"]).absolute()
 
