@@ -6,5 +6,9 @@
     {
         "name": "upstream-dev",
         "file": "generators/upstream-dev.json"
+    },
+    {
+        "name": "rmc14",
+        "file": "generators/rmc14.json"
     }
 ]
