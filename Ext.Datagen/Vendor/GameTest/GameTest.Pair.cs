@@ -1,6 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using NUnit.Framework;
 using Robust.UnitTesting.Pool;
 
 namespace Ext.Datagen.Vendor.GameTest;
@@ -54,7 +53,6 @@ public abstract partial class GameTest
     public async Task<TestMapData> CreateTestMap()
     {
         var data = await Pair.CreateTestMap();
-        Assume.That(TestMap, Is.Not.Null);
         return data;
     }
 #nullable restore

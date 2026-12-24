@@ -1,16 +1,11 @@
 using System;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.IntegrationTests;
-using Content.IntegrationTests.NUnit.Constraints;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Pair;
-using Content.IntegrationTests.Utility;
 using Ext.Datagen.Vendor.NonTestingPoolManager;
-using NUnit.Framework;
-using NUnit.Framework.Interfaces;
 using Robust.Client.Timing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Player;
@@ -19,8 +14,6 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.UnitTesting;
 using Robust.UnitTesting.Pool;
-using IGameTestModifier = Ext.Datagen.Vendor.GameTest.Attributes.IGameTestModifier;
-using IGameTestPairConfigModifier = Ext.Datagen.Vendor.GameTest.Attributes.IGameTestPairConfigModifier;
 using Side = Ext.Datagen.Vendor.GameTest.Attributes.Side;
 using SidedDependencyAttribute = Ext.Datagen.Vendor.GameTest.Attributes.SidedDependencyAttribute;
 
@@ -34,16 +27,10 @@ namespace Ext.Datagen.Vendor.GameTest;
 /// </para>
 /// <para>
 ///     Tests using GameTest support some additional class and method level attributes, namely
-///     <see cref="Vendor.GameTest.Attributes.RunOnSideAttribute"/>.
+///     <see cref="RunOnSideAttribute"/>.
 ///     Attributes can be used to control how the test runs.
 /// </para>
 /// </summary>
-/// <seealso cref="CompConstraintExtensions"/>
-/// <seealso cref="LifeStageConstraintExtensions"/>
-[TestFixture]
-[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
-[Property(TestProperties.TestFrameKind, nameof(GameTest))]
-[SuppressMessage("Structure", "NUnit1028:The non-test method is public")]
 public abstract partial class GameTest
 {
     /// <summary>
@@ -136,36 +123,12 @@ public abstract partial class GameTest
     ///     Primary setup task for the fixture.
     ///     Custom setup must run after this.
     /// </summary>
-    [SetUp]
     public virtual async Task DoSetup()
     {
         _pairDestroyed = false;
-        var testContext = TestContext.CurrentContext;
-
-
-        var test = testContext.Test;
 
         var settings = PoolSettings;
 
-        var pairAttribs = test.Method!.GetCustomAttributes<IGameTestPairConfigModifier>(false);
-        var pairSuiteAttribs = test.Method!.TypeInfo.GetCustomAttributes<IGameTestPairConfigModifier>(true);
-
-        if (pairAttribs.Length > 1 && pairAttribs.Any(x => x.Exclusive))
-        {
-            throw new InvalidOperationException(
-                "More than one exclusive pair config attribute is present on the test member.");
-        }
-
-        if (pairSuiteAttribs.Length > 1 && pairSuiteAttribs.Any(x => x.Exclusive))
-        {
-            throw new InvalidOperationException(
-                "More than one exclusive pair config attribute is present on the test fixture.");
-        }
-
-        foreach (var attribute in pairSuiteAttribs.Concat(pairAttribs))
-        {
-            attribute.ApplyToPairSettings(this, ref settings);
-        }
 
         Pair = await ScuffedPoolManager.GetServerClient(settings);
 
@@ -180,14 +143,6 @@ public abstract partial class GameTest
 
             InjectDependencies(this);
 
-            var attribs = test.Method!.GetCustomAttributes<IGameTestModifier>(false);
-            var suiteAttribs = test.Method!.TypeInfo.GetCustomAttributes<IGameTestModifier>(true);
-
-            foreach (var attribute in suiteAttribs.Concat(attribs))
-            {
-                await attribute.ApplyToTest(this);
-            }
-
             _setupDone = true;
 
             await DoPreTestOverrides();
@@ -198,7 +153,7 @@ public abstract partial class GameTest
         {
             _pairDestroyed = true;
             try { await Pair.DisposeAsync(); }
-            catch (Exception cleanup) { TestContext.Out.WriteLine($"Setup cleanup: {cleanup}"); }
+            catch (Exception cleanup) { await Console.Out.WriteLineAsync($"Setup cleanup: {cleanup}"); }
 
             throw;
         }
@@ -240,30 +195,23 @@ public abstract partial class GameTest
     ///     Primary teardown task for the fixture.
     ///     Custom teardown must run before this.
     /// </summary>
-    [TearDown]
     public virtual async Task DoTeardown()
     {
-        if (Pair == null || _pairDestroyed)
+        if (_pairDestroyed)
             return;
 
-        var alreadyFailed = TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed;
         try
         {
-            _pairDestroyed = alreadyFailed;
-            if (!alreadyFailed)
-            {
-                await Pair.RunUntilSynced();
-                await CleanUpEntities();
-            }
+            _pairDestroyed = false;
+            await Pair.RunUntilSynced();
+            await CleanUpEntities();
 
             PreFinalizeHook?.Invoke();
         }
-        catch (Exception cleanup)
+        catch (Exception)
         {
             _pairDestroyed = true;
-            if (!alreadyFailed)
-                throw;
-            TestContext.Out.WriteLine($"Teardown after test failure: {cleanup}");
+            throw;
         }
         finally
         {
@@ -276,7 +224,7 @@ public abstract partial class GameTest
             }
             catch (Exception cleanup) when (_pairDestroyed)
             {
-                TestContext.Out.WriteLine($"Teardown shutdown: {cleanup}");
+                await Console.Out.WriteLineAsync($"Teardown shutdown: {cleanup}");
             }
         }
     }
