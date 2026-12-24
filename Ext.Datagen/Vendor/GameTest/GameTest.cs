@@ -3,7 +3,6 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.IntegrationTests;
-using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Pair;
 using Ext.Datagen.Vendor.NonTestingPoolManager;
 using Robust.Client.Timing;
@@ -27,7 +26,6 @@ namespace Ext.Datagen.Vendor.GameTest;
 /// </para>
 /// <para>
 ///     Tests using GameTest support some additional class and method level attributes, namely
-///     <see cref="RunOnSideAttribute"/>.
 ///     Attributes can be used to control how the test runs.
 /// </para>
 /// </summary>
