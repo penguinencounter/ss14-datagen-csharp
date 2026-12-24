@@ -29,6 +29,8 @@ jobs:
       fail-fast: false
     env:
       REPO_LOCATION: ${{ github.workspace }}/target
+      INBOUND: ${{ github.workspace }}/distrib
+      OUTBOUND: ${{ github.workspace }}/changes
       MANIFEST: ${{ github.workspace }}/datagen/test_manifest.json
     steps:
       - uses: actions/checkout@v7
@@ -36,18 +38,21 @@ jobs:
           path: datagen
           filter: 'tree:0'
           fetch-depth: 0
+      - name: Setup additional checkouts
+        run: |
+          git -C "$GITHUB_WORKSPACE/datagen" worktree add "$INBOUND" distrib
+          mkdir -p "$OUTBOUND"
       - name: Read manifest
         id: get_env
         env:
           generator_name: ${{ matrix.name }}
         run: |
-          generator_file=$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .file' <"$MANIFEST")
+          generator_file=$GITHUB_WORKSPACE/datagen/$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .file' <"$MANIFEST")
           echo "generator_name=$generator_name" >> "$GITHUB_ENV"
           echo "generator_file=$generator_file" >> "$GITHUB_ENV"
           
           dotnet_ver=$(jq -r '.dotnet' <"$generator_file")
           echo "dotnet_ver=$dotnet_ver" >> "$GITHUB_OUTPUT"
-
       - name: Setup uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
       - name: Setup target
