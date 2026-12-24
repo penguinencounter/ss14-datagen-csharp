@@ -47,7 +47,7 @@ jobs:
       - name: Setup target
         run: |
           pushd launchpad || exit 1
-          uv run run_build.py "$MANIFEST" "$generator_name"
+          uv run run_build.py --configure "$MANIFEST" "$generator_name"
           popd
       - name: Setup dotnet
         uses: actions/setup-dotnet@v6
