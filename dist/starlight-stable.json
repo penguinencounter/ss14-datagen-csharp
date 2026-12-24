@@ -1,0 +1,8 @@
+{
+    "schema": 1,
+    "name": "starlight-stable",
+    "date": 1798213968.68,
+    "commit": "496c4d81c359399ca3f598e9ecb260005415195d",
+    "client": "starlight-stable-client.yml.gz",
+    "server": "starlight-stable-server.yml.gz"
+}

@@ -1,0 +1,8 @@
+{
+    "schema": 1,
+    "name": "upstream-stable",
+    "date": 1798150443.56,
+    "commit": "b344fc7c9ef583fd02fdc28e9f6600ed7a61fb02",
+    "client": "upstream-stable-client.yml.gz",
+    "server": "upstream-stable-server.yml.gz"
+}
