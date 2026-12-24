@@ -5,13 +5,15 @@ import subprocess
 import sys
 
 import rich_click as click
-from rich import print as rp
 
-from util import inject_env
+from src.util import inject_env
+from src.output import rp
 
 
 @click.command()
-@click.argument("cfg_file", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.argument(
+    "cfg_file", type=click.Path(exists=True, dir_okay=False, path_type=Path)
+)
 @click.option("--configure", type=bool, is_flag=True, default=False)
 def main(cfg_file: Path, configure: bool = False):
     repo_root = Path(__file__).parent
@@ -22,7 +24,7 @@ def main(cfg_file: Path, configure: bool = False):
         exit(1)
     rp("Detected DatagenV2 repository", repo_root)
 
-    with open(cfg_file, 'r', encoding='utf-8') as f:
+    with open(cfg_file, "r", encoding="utf-8") as f:
         our_manifest = json.load(f)
 
     # First, follow the clone steps.
@@ -37,15 +39,33 @@ def main(cfg_file: Path, configure: bool = False):
         subprocess.call(["git", "config", "--global", "protocol.file.allow", "always"])
 
     # Then attach ourselves...
-    target_hash = str(subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", "HEAD"]), encoding="utf-8").strip()
+    target_hash = str(
+        subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", "HEAD"]),
+        encoding="utf-8",
+    ).strip()
     rp(target_hash)
     submodule_dir = target_dir / "DatagenV2"
     if not submodule_dir.exists():
-        submodule_add_cmd = ["git", "-C", str(target_dir), "submodule", "add", str(repo_root), "DatagenV2"]
+        submodule_add_cmd = [
+            "git",
+            "-C",
+            str(target_dir),
+            "submodule",
+            "add",
+            str(repo_root),
+            "DatagenV2",
+        ]
         subprocess.check_call(submodule_add_cmd)
     else:
         rp("[yellow]submodule already exists?")
-    submodule_checkout_cmd = ["git", "-C", str(submodule_dir), "switch", "--detach", target_hash]
+    submodule_checkout_cmd = [
+        "git",
+        "-C",
+        str(submodule_dir),
+        "switch",
+        "--detach",
+        target_hash,
+    ]
     subprocess.check_call(submodule_checkout_cmd)
 
     # And pass execution to the binding script in that context.
@@ -53,6 +73,7 @@ def main(cfg_file: Path, configure: bool = False):
     delegate = [sys.executable, "patcher.py"]
     subprocess.check_call(delegate, cwd=submodule_dir)
     rp("[bold green]setup complete")
+
 
 if __name__ == "__main__":
     main()

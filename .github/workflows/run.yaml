@@ -95,8 +95,6 @@ jobs:
         run: |
           pushd "$REPO_LOCATION" || exit 1
           
-          # TODO generate a new bundle file here so that the up-to-date checks work
-
           dotnet run --project DatagenV2/Ext.Datagen --configuration Release -- "$OUTBOUND/staging"
           gzip <"$OUTBOUND/staging/client.yml" >"$OUTBOUND/${generator_name}-client.yml.gz"
           gzip <"$OUTBOUND/staging/server.yml" >"$OUTBOUND/${generator_name}-server.yml.gz"
@@ -119,6 +117,7 @@ jobs:
           name: ${{ matrix.name }}-prototypes
           path: ${{ github.workspace }}/changes/*
   update:
+    name: Update repository
     runs-on: ubuntu-latest
     needs:
       - build
@@ -141,7 +140,21 @@ jobs:
         with:
           path: ${{ github.workspace }}/scratch
           merge-multiple: true
-      - name: Debug
-        run: ls -R $SCRATCH
-
-          
+      - name: Configure Git
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+      - name: Make Commit
+        run: |
+          # may fail (that's fine)
+          pushd "$DISTRIB" || exit 1
+          cp -r "$SCRATCH"/* "./dist/" || true
+          git add .
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "Nothing to do."
+            exit 0
+          fi
+          git commit -m "Updating content: $(date)"
+          git pull --rebase
+          git push -u origin distrib
+          popd

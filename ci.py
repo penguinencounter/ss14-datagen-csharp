@@ -130,11 +130,16 @@ def clone(conf_file: Path):
         exists=True, readable=True, file_okay=True, dir_okay=False, path_type=Path
     ),
 )
-def package(source_repo: Path, output_file: Path, name: str, client: Path, server: Path):
+def package(
+    source_repo: Path, output_file: Path, name: str, client: Path, server: Path
+):
     if not (source_repo / ".git").exists():
         raise ValueError("Not a git repository")
 
-    built_from = str(subprocess.check_output(["git", "-C", str(source_repo), "rev-parse", "HEAD"]), encoding="utf-8").strip()
+    built_from = str(
+        subprocess.check_output(["git", "-C", str(source_repo), "rev-parse", "HEAD"]),
+        encoding="utf-8",
+    ).strip()
 
     context = output_file.parent
     bundle_content = {
@@ -145,8 +150,9 @@ def package(source_repo: Path, output_file: Path, name: str, client: Path, serve
         "client": str(client.relative_to(context)),
         "server": str(server.relative_to(context)),
     }
-    with open(output_file, 'w', encoding='utf-8') as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         json.dump(bundle_content, f, indent=4)
+
 
 if __name__ == "__main__":
     root()

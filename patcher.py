@@ -1,18 +1,14 @@
-import os
 from pathlib import Path
 import re
-from rich.console import Console
 
-force_color = "FORCE_COLOR" in os.environ or "CI" in os.environ
-console = Console(color_system="256" if force_color else "auto")
-rp = console.print
-
+from src.output import rp
 
 SLNX_INJECT_CONTENT = '<Project Path="DatagenV2/Ext.Datagen/Ext.Datagen.csproj" />'
-SLNX_INJECT_PATTERN = (r'(</Solution>)', f'  {SLNX_INJECT_CONTENT}\n\\1')
+SLNX_INJECT_PATTERN = (r"(</Solution>)", f"  {SLNX_INJECT_CONTENT}\n\\1")
 
 RT_ASINFO_CONTENT = '[assembly: InternalsVisibleTo("Ext.Datagen")]'
-RT_ASINFO_PATTERN = f'\n{RT_ASINFO_CONTENT}\n'
+RT_ASINFO_PATTERN = f"\n{RT_ASINFO_CONTENT}\n"
+
 
 def main():
     # We're expecting to see something called RobustToolbox if we're in the right directory.
@@ -21,7 +17,9 @@ def main():
     if not (target / "RobustToolbox").exists():
         target = target.parent
         if not (target / "RobustToolbox").exists():
-            rp("[bold red]Could not locate the correct injection point.[/]\n[red]Did you clone submodules yet, and are you running this in context?[/]")
+            rp(
+                "[bold red]Could not locate the correct injection point.[/]\n[red]Did you clone submodules yet, and are you running this in context?[/]"
+            )
             exit(1)
     rp(target)
 
@@ -45,24 +43,24 @@ def main():
 
     rp("[bold blue]full steam ahead")
 
-    with open(solution, 'r', encoding='utf-8') as f:
+    with open(solution, "r", encoding="utf-8") as f:
         solution_content = f.read()
     if SLNX_INJECT_CONTENT in solution_content:
         rp("[blue]Solution already patched")
     else:
         rp("[magenta]Patching Solution")
         modified_content = re.sub(*SLNX_INJECT_PATTERN, solution_content)
-        with open(solution, 'w', encoding='utf-8') as f:
+        with open(solution, "w", encoding="utf-8") as f:
             f.write(modified_content)
 
-    with open(rt_asinfo, 'r', encoding='utf-8') as f:
+    with open(rt_asinfo, "r", encoding="utf-8") as f:
         assembly_content = f.read()
     if RT_ASINFO_CONTENT in assembly_content:
         rp("[blue]Robust.UnitTesting.AssemblyInfo already patched")
     else:
         rp("[magenta]Patching Robust.UnitTesting.AssemblyInfo")
         modified_content = assembly_content + RT_ASINFO_PATTERN
-        with open(rt_asinfo, 'w', encoding='utf-8') as f:
+        with open(rt_asinfo, "w", encoding="utf-8") as f:
             f.write(modified_content)
 
     rp("[bold green]complete")
