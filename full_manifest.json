@@ -14,5 +14,9 @@
     {
         "name": "upstream-stable",
         "file": "generators/upstream-stable.json"
+    },
+    {
+        "name": "rmc14",
+        "file": "generators/rmc14.json"
     }
 ]
