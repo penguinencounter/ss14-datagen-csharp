@@ -1,8 +1,8 @@
 name: Run Generator
 on:
   workflow_dispatch:
-  # schedule:
-    # - cron: '23 * * * *'
+  schedule:
+    - cron: '23 * * * *'
 
 permissions:
   contents: write
@@ -142,12 +142,12 @@ jobs:
           merge-multiple: true
       - name: Configure Git
         run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git config --global user.name github-actions[bot]
+          git config --global user.email 41898282+github-actions[bot]@users.noreply.github.com
       - name: Make Commit
         run: |
-          # may fail (that's fine)
           pushd "$DISTRIB" || exit 1
+          # may fail (that's fine)
           cp -r "$SCRATCH"/* "./dist/" || true
           git add .
           if git diff --quiet && git diff --cached --quiet; then
