@@ -8,5 +8,6 @@
     ],
     "repo": "https://github.com/space-wizards/space-station-14.git",
     "branch": "stable",
-    "dotnet": "10.0.x"
+    "dotnet": "10.0.x",
+    "license": "MIT"
 }

@@ -85,13 +85,13 @@ jobs:
       - name: Build
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
         run: |
-          pushd "$REPO_LOCATION"
+          pushd "$REPO_LOCATION" || exit 1
           dotnet build DatagenV2/Ext.Datagen --configuration Release
           popd
       - name: Run Generator
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
         run: |
-          pushd "$REPO_LOCATION"
+          pushd "$REPO_LOCATION" || exit 1
           
           # TODO generate a new bundle file here so that the up-to-date checks work
 
@@ -99,6 +99,16 @@ jobs:
           gzip <"$OUTBOUND/staging/client.yml" >"$OUTBOUND/${generator_name}-client.yml.gz"
           gzip <"$OUTBOUND/staging/server.yml" >"$OUTBOUND/${generator_name}-server.yml.gz"
           rm -r "$OUTBOUND/staging"
+          popd
+      - name: Package
+        if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
+        run: |
+          pushd datagen || exit 1
+          uv run ci.py package \
+            "$REPO_LOCATION" "$OUTBOUND/$generator_name.json" \
+            --name "$generator_name" \
+            --client "$OUTBOUND/${generator_name}-client.yml.gz" \
+            --server "$OUTBOUND/${generator_name}-server.yml.gz"
           popd
       - name: Artifact
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}

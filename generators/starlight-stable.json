@@ -8,5 +8,6 @@
     ],
     "repo": "https://github.com/ss14Starlight/space-station-14.git",
     "branch": "Starlight",
-    "dotnet": "10.0.x"
+    "dotnet": "10.0.x",
+    "license": "MIT"
 }

@@ -1,6 +1,7 @@
 import json
 import subprocess
 from pathlib import Path
+import time
 
 import rich_click as click
 
@@ -98,6 +99,54 @@ def clone(conf_file: Path):
     subprocess.call(cmdline)
     rp("[green][bold]done cloning")
 
+
+@root.command("package", help="generate a bundle file")
+@click.argument(
+    "source_repo",
+    type=click.Path(
+        exists=True, readable=True, file_okay=False, dir_okay=True, path_type=Path
+    ),
+)
+@click.argument(
+    "output_file",
+    type=click.Path(path_type=Path),
+)
+@click.option(
+    "--name",
+    required=True,
+    type=str,
+)
+@click.option(
+    "--client",
+    required=True,
+    type=click.Path(
+        exists=True, readable=True, file_okay=True, dir_okay=False, path_type=Path
+    ),
+)
+@click.option(
+    "--server",
+    required=True,
+    type=click.Path(
+        exists=True, readable=True, file_okay=True, dir_okay=False, path_type=Path
+    ),
+)
+def package(source_repo: Path, output_file: Path, name: str, client: Path, server: Path):
+    if not (source_repo / ".git").exists():
+        raise ValueError("Not a git repository")
+
+    built_from = str(subprocess.check_output(["git", "-C", str(source_repo), "rev-parse", "HEAD"]), encoding="utf-8").strip()
+
+    context = output_file.parent
+    bundle_content = {
+        "schema": 1,
+        "name": name,
+        "date": round(time.time(), 2),
+        "commit": built_from,
+        "client": str(client.relative_to(context)),
+        "server": str(server.relative_to(context)),
+    }
+    with open(output_file, 'w', encoding='utf-8') as f:
+        json.dump(bundle_content, f, indent=4)
 
 if __name__ == "__main__":
     root()
