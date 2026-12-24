@@ -1,10 +1,10 @@
 [
     {
         "name": "starlight-dev",
-        "file": "generators/starlight-ci-dev.json"
+        "file": "generators/starlight-dev.json"
     },
     {
         "name": "upstream-dev",
-        "file": "generators/upstream-ci-dev.json"
+        "file": "generators/upstream-dev.json"
     }
 ]

@@ -1,18 +1,18 @@
 [
     {
         "name": "starlight-dev",
-        "file": "generators/starlight-ci-dev.json"
+        "file": "generators/starlight-dev.json"
     },
     {
         "name": "starlight-stable",
-        "file": "generators/starlight-ci-stable.json"
+        "file": "generators/starlight-stable.json"
     },
     {
         "name": "upstream-dev",
-        "file": "generators/upstream-ci-dev.json"
+        "file": "generators/upstream-dev.json"
     },
     {
         "name": "upstream-stable",
-        "file": "generators/upstream-ci-stable.json"
+        "file": "generators/upstream-stable.json"
     }
 ]
