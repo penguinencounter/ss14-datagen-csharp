@@ -24,7 +24,8 @@ jobs:
           echo "mat=$(jq -c 'map(.name)' <full_manifest.json)" >> "$GITHUB_OUTPUT"
   build:
     name: Build in context
-    needs: read_manifest
+    needs:
+      - read_manifest
     runs-on: ubuntu-latest
     continue-on-error: true
     strategy:
@@ -33,6 +34,7 @@ jobs:
       fail-fast: false
     env:
       REPO_LOCATION: ${{ github.workspace }}/target
+      DATAGEN: ${{ github.workspace }}/datagen
       INBOUND: ${{ github.workspace }}/distrib
       OUTBOUND: ${{ github.workspace }}/changes
       MANIFEST: ${{ github.workspace }}/datagen/full_manifest.json
@@ -44,14 +46,14 @@ jobs:
           fetch-depth: 0
       - name: Setup additional checkouts
         run: |
-          git -C "$GITHUB_WORKSPACE/datagen" worktree add "$INBOUND" distrib
+          git -C "$DATAGEN" worktree add "$INBOUND" distrib
           mkdir -p "$OUTBOUND"
       - name: Read manifest
         id: get_env
         env:
           generator_name: ${{ matrix.name }}
         run: |
-          generator_file=$GITHUB_WORKSPACE/datagen/$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .file' <"$MANIFEST")
+          generator_file=$DATAGEN/$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .file' <"$MANIFEST")
           echo "generator_name=$generator_name" >> "$GITHUB_ENV"
           echo "generator_file=$generator_file" >> "$GITHUB_ENV"
           
@@ -116,5 +118,30 @@ jobs:
         with:
           name: ${{ matrix.name }}-prototypes
           path: ${{ github.workspace }}/changes/*
+  update:
+    runs-on: ubuntu-latest
+    needs:
+      - build
+    env:
+      DATAGEN: ${{ github.workspace }}/datagen
+      DISTRIB: ${{ github.workspace }}/distrib
+      SCRATCH: ${{ github.workspace }}/scratch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: datagen
+          filter: 'tree:0'
+          fetch-depth: 0
+      - name: Setup additional checkouts
+        run: |
+          git -C "$DATAGEN" worktree add "$DISTRIB" distrib
+          mkdir -p "$SCRATCH"
+      - name: Pull all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: ${{ github.workspace }}/scratch
+          merge-multiple: true
+      - name: Debug
+        run: ls -R $SCRATCH
 
           
