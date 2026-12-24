@@ -104,7 +104,7 @@ jobs:
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
         uses: actions/upload-artifact@v7
         with:
-          name: prototypes
+          name: ${{ matrix.name }}-prototypes
           path: ${{ github.workspace }}/changes/*
 
           
