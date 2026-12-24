@@ -3,8 +3,6 @@ on:
   push:
     branches: main
   workflow_dispatch:
-  schedule:
-    - cron: "21 2 * * *"
 
 jobs:
   read_manifest:
@@ -25,7 +23,6 @@ jobs:
     name: Build in context
     needs: read_manifest
     runs-on: ubuntu-latest
-    continue-on-error: true
     strategy:
       matrix:
         name: ${{ fromJson(needs.read_manifest.outputs.mat) }}
