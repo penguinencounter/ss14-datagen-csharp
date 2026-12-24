@@ -12,7 +12,6 @@ from util import inject_env
 
 @click.command()
 @click.argument("cfg_file", type=click.Path(exists=True, dir_okay=False, path_type=Path))
-@click.argument("cfg_name", type=str)
 @click.option("--configure", type=bool, is_flag=True, default=False)
 def main(cfg_file: Path, cfg_name: str, configure: bool = False):
     repo_root = Path(__file__).parent
@@ -24,8 +23,7 @@ def main(cfg_file: Path, cfg_name: str, configure: bool = False):
     rp("Detected DatagenV2 repository", repo_root)
 
     with open(cfg_file, 'r', encoding='utf-8') as f:
-        manifest = json.load(f)
-    our_manifest = next(entry for entry in manifest if entry["name"] == cfg_name)
+        our_manifest = json.load(f)
 
     # First, follow the clone steps.
     clone_cmd = ["git", "clone"] + [inject_env(x) for x in our_manifest["clone"]]

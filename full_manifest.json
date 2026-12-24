@@ -1,54 +1,18 @@
 [
     {
         "name": "starlight-dev",
-        "dotnet": "10.0.x",
-        "clone": [
-            "https://github.com/ss14Starlight/space-station-14.git",
-            "--recurse-submodules",
-            "--filter=tree:0", "--also-filter-submodules",
-            "--branch=starlight-dev",
-            "${REPO_LOCATION}"
-        ],
-        "repo": "https://github.com/ss14Starlight/space-station-14.git",
-        "branch": "starlight-dev"
+        "file": "generators/starlight-ci-dev.json"
     },
     {
         "name": "starlight-stable",
-        "dotnet": "10.0.x",
-        "clone": [
-            "https://github.com/ss14Starlight/space-station-14.git",
-            "--recurse-submodules",
-            "--filter=tree:0", "--also-filter-submodules",
-            "--branch=Starlight",
-            "${REPO_LOCATION}"
-        ],
-        "repo": "https://github.com/ss14Starlight/space-station-14.git",
-        "branch": "Starlight"
+        "file": "generators/starlight-ci-stable.json"
     },
     {
         "name": "upstream-dev",
-        "dotnet": "10.0.x",
-        "clone": [
-            "https://github.com/space-wizards/space-station-14.git",
-            "--recurse-submodules",
-            "--filter=tree:0", "--also-filter-submodules",
-            "--branch=master",
-            "${REPO_LOCATION}"
-        ],
-        "repo": "https://github.com/space-wizards/space-station-14.git",
-        "branch": "master"
+        "file": "generators/upstream-ci-dev.json"
     },
     {
         "name": "upstream-stable",
-        "dotnet": "10.0.x",
-        "clone": [
-            "https://github.com/space-wizards/space-station-14.git",
-            "--recurse-submodules",
-            "--filter=tree:0", "--also-filter-submodules",
-            "--branch=stable",
-            "${REPO_LOCATION}"
-        ],
-        "repo": "https://github.com/space-wizards/space-station-14.git",
-        "branch": "stable"
+        "file": "generators/upstream-ci-stable.json"
     }
 ]
