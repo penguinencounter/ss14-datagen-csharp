@@ -13,8 +13,10 @@ internal static class Program
         DataGenerator testInstance = new();
         await testInstance.DoSetup();
 
-        await testInstance.RunForClient();
-        await testInstance.RunForServer();
+        await Task.WhenAll(
+            Task.Run(testInstance.RunForClient),
+            Task.Run(testInstance.RunForServer)
+        );
 
         await testInstance.DoTeardown();
 
