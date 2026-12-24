@@ -29,48 +29,31 @@ jobs:
       fail-fast: false
     env:
       REPO_LOCATION: ${{ github.workspace }}/target
+      MANIFEST: ${{ github.workspace }}/launchpad/test_manifest.json
     steps:
       - uses: actions/checkout@v7
         with:
-          path: datagen
-          filter: 'tree:0'
-          fetch-depth: 0
-      - name: Set up additional directories
+          path: launchpad
+      - name: Fill environment
+        id: get_env
+        env:
+          generator_name: ${{ matrix.name }}
         run: |
-          git -C "$GITHUB_WORKSPACE/datagen" worktree add "$GITHUB_WORKSPACE/distrib" distrib
-          mkdir -p "$GITHUB_WORKSPACE/changes"
-      - name: Fill out environment from matrix data
-        run: |
-          # Determine the filename by reading the manifest again:
-          generator_name=${{matrix.name}}
-          generator_file=$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .file' <"$GITHUB_WORKSPACE/datagen/manifest.json")
-
+          dotnet_ver=$(jq -r --arg target "$generator_name" '.[] | select(.name == $target) | .dotnet' <"$MANIFEST")
           echo "generator_name=$generator_name" >> "$GITHUB_ENV"
-          echo "generator_file=$generator_file" >> "$GITHUB_ENV"
-          echo "$generator_name from $generator_file"
+          echo "dotnet_ver=$dotnet_ver" >> "$GITHUB_OUTPUT"
       - name: Setup uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-      - name: Do we actually need to do anything?
-        id: up_to_date
+      - name: Setup target
         run: |
-          pushd datagen || exit 1
-          up_to_date=$(uv run ci.py check "$GITHUB_WORKSPACE/datagen/$generator_file" "$GITHUB_WORKSPACE/distrib/dist/$generator_name.json")
-          echo "up_to_date=$up_to_date" >> "$GITHUB_OUTPUT"
-          if [ "$up_to_date" = "true" ]; then
-            echo "everything up to date!"
-          else
-            echo "new changes since last generated"
-          fi
+          pushd launchpad || exit 1
+          uv run run_build.py "$MANIFEST" "$generator_name"
           popd
-      - name: Clone with dependencies
-        if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ steps.get_env.outputs.dotnet_ver }}
+      - name: Build
         run: |
-          pushd datagen || exit 1
-          uv run ci.py clone "$generator_file"
-          popd
-      - name: Run generator
-        if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
-        run: |
-          pushd datagen || exit 1
-          uv run main.py "$generator_file"
-          popd
+          pushd "$REPO_LOCATION"
+          dotnet build DatagenV2/Ext.Datagen --configuration Release

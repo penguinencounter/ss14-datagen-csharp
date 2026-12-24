@@ -1,6 +1,7 @@
 [
     {
         "name": "starlight-dev",
+        "dotnet": "10.0.x",
         "clone": [
             "https://github.com/ss14Starlight/space-station-14.git",
             "--recurse-submodules",
