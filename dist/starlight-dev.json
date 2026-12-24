@@ -1,0 +1,12 @@
+{
+    "schema": 2,
+    "name": "starlight-dev",
+    "date": 1798347946.96,
+    "commit": "3aa7ad674373477dd8893dc844362a1759a99676",
+    "client": "starlight-dev-client.json.gz",
+    "server": "starlight-dev-server.json.gz",
+    "merged": "starlight-dev-merged.json.gz",
+    "locales": "starlight-dev-locale.json.gz",
+    "client_yaml": "starlight-dev-client.yml.gz",
+    "server_yaml": "starlight-dev-server.yml.gz"
+}

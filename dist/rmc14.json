@@ -1,0 +1,12 @@
+{
+    "schema": 2,
+    "name": "rmc14",
+    "date": 1798348105.87,
+    "commit": "03b6262d012134a7e24ff882071bb17af8437d98",
+    "client": "rmc14-client.json.gz",
+    "server": "rmc14-server.json.gz",
+    "merged": "rmc14-merged.json.gz",
+    "locales": "rmc14-locale.json.gz",
+    "client_yaml": "rmc14-client.yml.gz",
+    "server_yaml": "rmc14-server.yml.gz"
+}
