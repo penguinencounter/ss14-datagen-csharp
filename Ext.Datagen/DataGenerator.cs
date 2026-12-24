@@ -22,6 +22,10 @@ public sealed class DataGenerator : GameTest
         foreach (var kind in protoMgr.EnumeratePrototypeKinds())
         {
             Console.WriteLine("{0} : {1}", context, kind);
+            foreach (var proto in protoMgr.EnumeratePrototypes(kind))
+            {
+                Console.WriteLine("{0} :   {1}", context, proto);
+            }
         }
     }
 }

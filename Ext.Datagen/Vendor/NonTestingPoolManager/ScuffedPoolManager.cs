@@ -22,7 +22,7 @@ public sealed class ScuffedPoolManager : BasePoolManager
 
     public static readonly ScuffedPoolManager Instance = new();
 
-    private static int s_pairIdCounter = 0;
+    private static int s_pairIdCounter;
     private readonly Lock _pairLock = new();
     private bool _initialized;
 
