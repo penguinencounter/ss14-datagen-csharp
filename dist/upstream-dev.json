@@ -1,8 +1,8 @@
 {
     "schema": 1,
     "name": "upstream-dev",
-    "date": 1798213854.43,
-    "commit": "cb7ca6cb09cb1f1d7cd898ded831d81e8c5bacb0",
+    "date": 1798238873.49,
+    "commit": "c3470955345b02f1e3e753e1532fcbc45b867ca7",
     "client": "upstream-dev-client.yml.gz",
     "server": "upstream-dev-server.yml.gz"
 }
