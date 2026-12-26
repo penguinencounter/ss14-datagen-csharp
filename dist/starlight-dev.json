@@ -1,8 +1,8 @@
 {
     "schema": 1,
     "name": "starlight-dev",
-    "date": 1798268092.4,
-    "commit": "a20579381e35cfd1c82409af3a3f23a0c0a493fb",
+    "date": 1798293359.44,
+    "commit": "4a32636f4fe48bb1cf9c84fb016ec75b10433e98",
     "client": "starlight-dev-client.yml.gz",
     "server": "starlight-dev-server.yml.gz"
 }
