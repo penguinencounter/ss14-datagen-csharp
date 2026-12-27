@@ -4,8 +4,12 @@
         "file": "generators/starlight-dev.json"
     },
     {
-        "name": "starlight-stable",
-        "file": "generators/starlight-stable.json"
+        "name": "starlight-delta-epsilon",
+        "file": "generators/starlight-delta-epsilon.json"
+    },
+    {
+        "name": "starlight-alpha-beta",
+        "file": "generators/starlight-alpha-beta.json"
     },
     {
         "name": "upstream-dev",
