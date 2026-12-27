@@ -58,7 +58,7 @@ jobs:
       - name: Setup target
         run: |
           pushd datagen || exit 1
-          uv run run_build.py --configure "$generator_file"
+          uv run -m ss14 setup --configure "$generator_file"
           popd
       - name: Setup dotnet
         uses: actions/setup-dotnet@v6
