@@ -5,11 +5,11 @@ import time
 
 import rich_click as click
 
-from src.output import rp
-from src.util import inject_env
+from .src.output import rp
+from .src.util import inject_env
 
 
-@click.group()
+@click.group(help="Miscellaneous tasks")
 def root(): ...
 
 
@@ -32,7 +32,7 @@ def _query(conf_file: Path, quiet: bool = True) -> str:
 
 @root.command(
     "query",
-    help="retrieve the latest hash from the remote specified in a CI configuration file",
+    help="get the latest hash from the configured remote",
 )
 @click.argument(
     "conf_file",
@@ -66,7 +66,7 @@ def _check(conf_file: Path, bundle_manifest: Path, quiet: bool = True):
     return result("true")
 
 
-@root.command("check", help="check the up-to-date status of a bundle manifest")
+@root.command("check", help="check if a bundle is up-to-date with its remote")
 @click.argument(
     "conf_file",
     type=click.Path(
@@ -83,7 +83,9 @@ def check(conf_file: Path, bundle_manifest: Path):
     _check(conf_file, bundle_manifest, quiet=False)
 
 
-@root.command("clone", help="clone the remote specified in a CI configuration file")
+@root.command(
+    "clone", help="clone the configured remote (you may want 'ss14 setup' instead?)"
+)
 @click.argument(
     "conf_file",
     type=click.Path(
@@ -100,7 +102,7 @@ def clone(conf_file: Path):
     rp("[green][bold]done cloning")
 
 
-@root.command("package", help="generate a bundle file")
+@root.command("package", help="make a bundle file", deprecated=True)
 @click.argument(
     "source_repo",
     type=click.Path(

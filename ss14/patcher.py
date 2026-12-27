@@ -1,7 +1,7 @@
 from pathlib import Path
 import re
 
-from src.output import rp
+from .src.output import rp
 
 SLNX_INJECT_CONTENT = '<Project Path="DatagenV2/Ext.Datagen/Ext.Datagen.csproj" />'
 SLNX_INJECT_PATTERN = (r"(</Solution>)", f"  {SLNX_INJECT_CONTENT}\n\\1")

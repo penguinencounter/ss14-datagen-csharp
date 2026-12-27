@@ -65,7 +65,7 @@ jobs:
         id: up_to_date
         run: |
           pushd datagen || exit 1
-          up_to_date=$(uv run ci.py check "$generator_file" "$INBOUND/dist/$generator_name.json")
+          up_to_date=$(uv run -m ss14 ci check "$generator_file" "$INBOUND/dist/$generator_name.json")
           echo "up_to_date=$up_to_date" >> "$GITHUB_OUTPUT"
           if [ "$up_to_date" = "true" ]; then
             echo "everything up to date!"
@@ -77,7 +77,7 @@ jobs:
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
         run: |
           pushd datagen || exit 1
-          uv run run_build.py --configure "$generator_file"
+          uv run -m ss14 setup --configure "$generator_file"
           popd
       - name: Setup dotnet
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
@@ -104,7 +104,7 @@ jobs:
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
         run: |
           pushd datagen || exit 1
-          uv run ci.py package \
+          uv run -m ss14 ci package \
             "$REPO_LOCATION" "$OUTBOUND/$generator_name.json" \
             --name "$generator_name" \
             --client "$OUTBOUND/${generator_name}-client.yml.gz" \

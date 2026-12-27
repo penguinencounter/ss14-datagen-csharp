@@ -6,11 +6,11 @@ import sys
 
 import rich_click as click
 
-from src.util import inject_env
-from src.output import rp
+from .src.util import inject_env
+from .src.output import rp
 
 
-@click.command()
+@click.command(help="Set up a Space Station 14 repository for data generation")
 @click.argument(
     "cfg_file", type=click.Path(exists=True, dir_okay=False, path_type=Path)
 )
