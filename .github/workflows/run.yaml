@@ -112,7 +112,7 @@ jobs:
         background: true
         run: |
           pushd datagen || exit 1
-          uv run -m ss14 bundle locale "$OUTBOUND/staging/locale.json"
+          uv run -m ss14 bundle locale "$OUTBOUND/staging/locale.json" "$REPO_LOCATION"
           popd
       - name: Convert Client Prototypes
         if: ${{ steps.up_to_date.outputs.up_to_date == 'false' }}
