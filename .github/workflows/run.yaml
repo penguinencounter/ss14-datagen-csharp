@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "23,53 * * * *"
   workflow_dispatch:
+    inputs:
+      force_rebuild:
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -62,15 +66,21 @@ jobs:
       - name: Setup uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
       - name: Check for updates
+        env:
+          bypassed: ${{ !!inputs.force_rebuild }}
         id: up_to_date
         run: |
           pushd datagen || exit 1
-          up_to_date=$(uv run -m ss14 ci check "$generator_file" "$INBOUND/dist/$generator_name.json")
-          echo "up_to_date=$up_to_date" >> "$GITHUB_OUTPUT"
-          if [ "$up_to_date" = "true" ]; then
-            echo "everything up to date!"
+          if [ "$bypassed" = "true" ]; then
+            echo "up_to_date=false" >> "$GITHUB_OUTPUT"
           else
-            echo "new changes since last generated"
+            up_to_date=$(uv run -m ss14 ci check "$generator_file" "$INBOUND/dist/$generator_name.json")
+            echo "up_to_date=$up_to_date" >> "$GITHUB_OUTPUT"
+            if [ "$up_to_date" = "true" ]; then
+              echo "everything up to date!"
+            else
+              echo "new changes since last generated"
+            fi
           fi
           popd
       - name: Setup target
