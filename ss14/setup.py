@@ -16,11 +16,11 @@ from .src.output import rp
 )
 @click.option("--configure", type=bool, is_flag=True, default=False)
 def main(cfg_file: Path, configure: bool = False):
-    repo_root = Path(__file__).parent
+    repo_root = Path(__file__).parent.parent
     target_dir = Path(os.environ["REPO_LOCATION"]).absolute()
 
     if not (repo_root / ".git").exists():
-        rp("[bold red]Script parent is not a git repository")
+        rp("[bold red]couldn't find git repository")
         exit(1)
     rp("Detected DatagenV2 repository", repo_root)
 
