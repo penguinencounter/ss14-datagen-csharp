@@ -1,0 +1,12 @@
+{
+    "schema": 2,
+    "name": "starlight-delta-epsilon",
+    "date": 1798412783.37,
+    "commit": "a3ff6cb93927b3d88654ca8f201b1028da486d2f",
+    "client": "starlight-delta-epsilon-client.json.gz",
+    "server": "starlight-delta-epsilon-server.json.gz",
+    "merged": "starlight-delta-epsilon-merged.json.gz",
+    "locales": "starlight-delta-epsilon-locale.json.gz",
+    "client_yaml": "starlight-delta-epsilon-client.yml.gz",
+    "server_yaml": "starlight-delta-epsilon-server.yml.gz"
+}

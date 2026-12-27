@@ -1,0 +1,12 @@
+{
+    "schema": 2,
+    "name": "starlight-alpha-beta",
+    "date": 1798412654.15,
+    "commit": "496c4d81c359399ca3f598e9ecb260005415195d",
+    "client": "starlight-alpha-beta-client.json.gz",
+    "server": "starlight-alpha-beta-server.json.gz",
+    "merged": "starlight-alpha-beta-merged.json.gz",
+    "locales": "starlight-alpha-beta-locale.json.gz",
+    "client_yaml": "starlight-alpha-beta-client.yml.gz",
+    "server_yaml": "starlight-alpha-beta-server.yml.gz"
+}
