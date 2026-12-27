@@ -4,6 +4,7 @@ import functools
 import itertools
 import json
 import os
+import subprocess
 import time
 import re
 from pathlib import Path
@@ -261,6 +262,74 @@ def locale(output: Path, sources: Path):
 
     with open(output, "w", encoding="utf-8") as f:
         json.dump(locales, f)
+
+
+@root.command()
+@click.option(
+    "--source-repo", type=click.Path(exists=True, file_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--output-file", type=click.Path(exists=False, dir_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--name", type=str, required=True
+)
+@click.option(
+    "--client", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--client-yaml", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--server", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--server-yaml", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--merged", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+)
+@click.option(
+    "--locales", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+)
+def package(
+    *,
+    source_repo: Path,
+    output_file: Path,
+    name: str,
+    client: Path,
+    client_yaml: Path,
+    server: Path,
+    server_yaml: Path,
+    merged: Path,
+    locales: Path,
+):
+    """
+    Make a bundle file.
+    """
+    if not (source_repo / ".git").exists():
+        raise ValueError("Not a git repository")
+
+    built_from = str(
+        subprocess.check_output(["git", "-C", str(source_repo), "rev-parse", "HEAD"]),
+        encoding="utf-8",
+    ).strip()
+
+    context = output_file.parent
+    bundle_content = {
+        "schema": 2,
+        "name": name,
+        "date": round(time.time(), 2),
+        "commit": built_from,
+        "client": str(client.relative_to(context)),
+        "server": str(server.relative_to(context)),
+        "merged": str(merged.relative_to(context)),
+        "locales": str(locales.relative_to(context)),
+        "client_yaml": str(client_yaml.relative_to(context)),
+        "server_yaml": str(server_yaml.relative_to(context)),
+    }
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(bundle_content, f, indent=4)
 
 
 if __name__ == "__main__":
