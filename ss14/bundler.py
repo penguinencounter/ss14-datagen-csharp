@@ -266,31 +266,45 @@ def locale(output: Path, sources: Path):
 
 @root.command()
 @click.option(
-    "--source-repo", type=click.Path(exists=True, file_okay=False, path_type=Path), required=True
+    "--source-repo",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    required=True,
 )
 @click.option(
-    "--output-file", type=click.Path(exists=False, dir_okay=False, path_type=Path), required=True
+    "--output-file",
+    type=click.Path(exists=False, dir_okay=False, path_type=Path),
+    required=True,
+)
+@click.option("--name", type=str, required=True)
+@click.option(
+    "--client",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
 )
 @click.option(
-    "--name", type=str, required=True
+    "--client-yaml",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
 )
 @click.option(
-    "--client", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+    "--server",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
 )
 @click.option(
-    "--client-yaml", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+    "--server-yaml",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
 )
 @click.option(
-    "--server", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+    "--merged",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
 )
 @click.option(
-    "--server-yaml", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
-)
-@click.option(
-    "--merged", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
-)
-@click.option(
-    "--locales", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True
+    "--locales",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
 )
 def package(
     *,

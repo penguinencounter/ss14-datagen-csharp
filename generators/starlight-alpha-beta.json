@@ -1,0 +1,17 @@
+{
+    "gh_deployment": {
+        "api": "https://api.github.com/repos/ss14Starlight/space-station-14/deployments?ref=Starlight&per_page=1",
+        "into": "CHECKOUT"
+    },
+    "clone": [
+        "https://github.com/ss14Starlight/space-station-14.git",
+        "--recurse-submodules",
+        "--filter=tree:0", "--also-filter-submodules",
+        "--revision=${CHECKOUT}",
+        "${REPO_LOCATION}"
+    ],
+    "repo": "https://github.com/ss14Starlight/space-station-14.git",
+    "branch": "Starlight",
+    "dotnet": "10.0.x",
+    "license": "MIT"
+}

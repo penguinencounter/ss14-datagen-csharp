@@ -6,7 +6,7 @@ import time
 import rich_click as click
 
 from .src.output import rp
-from .src.util import inject_env
+from .src.util import inject_env, query_deployment, query_git
 
 
 @click.group(help="Miscellaneous tasks")
@@ -15,16 +15,13 @@ def root(): ...
 
 def _query(conf_file: Path, quiet: bool = True) -> str:
     with open(conf_file, "r", encoding="utf-8") as f:
-        ci_options = json.load(f)
+        options = json.load(f)
 
-    short_name: str = ci_options["branch"]
-    full_name: str = (
-        short_name if short_name.startswith("refs/") else ("refs/heads/" + short_name)
-    )
-    cmdline: list[str] = ["git", "ls-remote", ci_options["repo"], full_name]
+    if "gh_deployment" in options:
+        commit_hash = query_deployment(options)
+    else:
+        commit_hash = query_git(options)
 
-    result = str(subprocess.check_output(cmdline), encoding="utf-8")
-    commit_hash = result.split("\t")[0]
     if not quiet:
         print(commit_hash)
     return commit_hash

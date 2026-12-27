@@ -6,7 +6,7 @@ import sys
 
 import rich_click as click
 
-from .src.util import inject_env
+from .src.util import inject_env, query_deployment
 from .src.output import rp
 
 
@@ -28,6 +28,9 @@ def main(cfg_file: Path, configure: bool = False):
         our_manifest = json.load(f)
 
     # First, follow the clone steps.
+    if "gh_deployment" in our_manifest:
+        rp("GitHub deployment hash:", query_deployment(our_manifest, set_environ=True))
+
     clone_cmd = ["git", "clone"] + [inject_env(x) for x in our_manifest["clone"]]
     rp(clone_cmd)
     # this is allowed to fail (ex. recloning)
