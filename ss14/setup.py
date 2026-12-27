@@ -70,7 +70,7 @@ def main(cfg_file: Path, configure: bool = False):
 
     # And pass execution to the binding script in that context.
     rp("[blue]running patcher")
-    delegate = [sys.executable, "patcher.py"]
+    delegate = [sys.executable, "-m", "ss14", "patch"]
     subprocess.check_call(delegate, cwd=submodule_dir)
     rp("[bold green]setup complete")
 
