@@ -2,9 +2,12 @@ import os
 import re
 from pathlib import Path
 import subprocess
+import time
 from typing import NamedTuple
 
 import requests
+
+from .output import rp
 
 variables = dict(os.environ)
 session = requests.Session()
@@ -33,13 +36,23 @@ def rm_bom(content: str) -> str:
 
 
 def query_deployment(options: dict, set_environ: bool = False) -> str:
-    deployment_options = options["gh_deployment"]
-    api_url = deployment_options["api"]
-    response = session.get(api_url).json()
-    deployment_ref = response[0]["sha"]
-    if set_environ:
-        variables[deployment_options["into"]] = deployment_ref
-    return deployment_ref
+    retries = 5
+    i = 0
+    while 1:
+        i = i + 1
+        try:
+            deployment_options = options["gh_deployment"]
+            api_url = deployment_options["api"]
+            response = session.get(api_url).json()
+            deployment_ref = response[0]["sha"]
+            if set_environ:
+                variables[deployment_options["into"]] = deployment_ref
+            return deployment_ref
+        except Exception as e:
+            if i == retries:
+                raise
+            time.sleep(5)
+            rp(e)
 
 
 def query_git(options: dict) -> str:
