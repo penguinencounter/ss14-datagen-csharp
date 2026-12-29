@@ -1,8 +1,8 @@
 {
     "schema": 2,
     "name": "starlight-alpha-beta",
-    "date": 1798412654.15,
-    "commit": "496c4d81c359399ca3f598e9ecb260005415195d",
+    "date": 1798565514.38,
+    "commit": "7f8693c14b739d21c3a039e06498e1abaaae92a0",
     "client": "starlight-alpha-beta-client.json.gz",
     "server": "starlight-alpha-beta-server.json.gz",
     "merged": "starlight-alpha-beta-merged.json.gz",
