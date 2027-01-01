@@ -1,8 +1,8 @@
 {
     "schema": 2,
     "name": "upstream-stable",
-    "date": 1798347718.01,
-    "commit": "b344fc7c9ef583fd02fdc28e9f6600ed7a61fb02",
+    "date": 1798834417.17,
+    "commit": "dfefefcae0603b5a14d35656873fbbb560c1403c",
     "client": "upstream-stable-client.json.gz",
     "server": "upstream-stable-server.json.gz",
     "merged": "upstream-stable-merged.json.gz",
