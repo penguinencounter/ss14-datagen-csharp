@@ -1,8 +1,8 @@
 {
     "schema": 2,
     "name": "starlight-dev",
-    "date": 1798853635.33,
-    "commit": "ace5750916589c74b203d9e17f966921a1e74bf2",
+    "date": 1798877210.52,
+    "commit": "87de072024e3a1386b4ce1209a99ec5b5ac50eb7",
     "client": "starlight-dev-client.json.gz",
     "server": "starlight-dev-server.json.gz",
     "merged": "starlight-dev-merged.json.gz",
