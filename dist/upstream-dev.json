@@ -1,8 +1,8 @@
 {
     "schema": 2,
     "name": "upstream-dev",
-    "date": 1798853252.26,
-    "commit": "c6746934cb22a2807f30e7b89618815fadca4327",
+    "date": 1798904342.61,
+    "commit": "5236e827f3a5185f20d892264cb195690c744378",
     "client": "upstream-dev-client.json.gz",
     "server": "upstream-dev-server.json.gz",
     "merged": "upstream-dev-merged.json.gz",
